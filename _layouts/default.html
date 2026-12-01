@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'ja' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title | default: site.title }}</title>
+    {% if site.github and site.github.build_revision %}
+    {% assign css_version = site.github.build_revision %}
+    {% else %}
+    {% assign css_version = site.time | date: '%s' %}
+    {% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ css_version }}">
+    {% seo %}
+</head>
+
+<body>
+    <div class="wrapper">
+        <aside class="sidebar">
+            <header class="site-header">
+                <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+                {% if site.description %}
+                <p class="site-description">{{ site.description }}</p>
+                {% endif %}
+            </header>
+        </aside>
+
+        <main class="content" aria-label="Content">
+            {{ content }}
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <small>&copy; {{ site.time | date: '%Y' }} {{ site.author | default: site.title }}</small>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,27 @@
+# _config.yml
+
+# サイトの基本情報
+title: My Profile
+author: simamis
+description: これまで作ったものとか、自分の活動をまとめるために作ろうと思ってる。
+
+# GitHubリポジトリの情報
+repository: sima05020/sima05020.github.io
+
+# テーマ設定
+# 独自レイアウト/独自CSSを使うため、theme/remote_themeは未指定
+
+# Plugins
+plugins:
+  - jekyll-archives
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+# Jekyll Archives Settings
+jekyll-archives:
+  enabled:
+    - tags
+  layouts:
+    tag: tag_archive # タグ別一覧ページに適用するレイアウト名
+  permalinks:
+    tag: '/tags/:name/' # タグ別一覧ページのURL形式
